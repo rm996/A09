@@ -1,0 +1,152 @@
+:root {
+	--accent-color: #2a6ea6;
+	--menu-light: #ffffff;
+	--menu-mid: antiquewhite;
+	--menu-dark: #222;
+  }
+  
+  * { box-sizing: border-box; }
+  
+  body {
+	width: 80%;
+	max-width: 1024px;
+	margin: 0 auto;
+	font-size: calc(90% + 0.2vw);
+	line-height: 1.5;
+	font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  }
+  
+  h1, h2, p, ul { padding: .25em 0; }
+  
+  main {
+	display: flex;
+	gap: 1rem;
+	align-items: flex-start;
+  }
+  
+  aside {
+	flex: 0 0 25%;
+	padding-right: 1rem;
+  }
+  
+  section {
+	flex: 0 0 75%;
+  }
+  
+  .featured {
+	border-top: 3px solid #ccc;
+	border-bottom: 3px solid #ccc;
+	padding: 1rem 0;
+	margin: 1rem 0;
+  }
+  
+  section img {
+	float: right;
+	margin: 0 0 1rem 1rem;
+  }
+  
+  header img {
+	width: 100%;
+	min-width: 40px;
+	max-width: 80px;
+	height: auto;
+  }
+  
+  .featured img {
+	width: 100%;
+	min-width: 100px;
+	max-width: 250px;
+	height: auto;
+  }
+  
+  aside img {
+	width: 100%;
+	min-width: 40px;
+	max-width: 75px;
+	height: auto;
+  }
+  
+  .navbar {
+	background-color: var(--accent-color);
+  }
+  
+  .navbar a {
+	display: block;
+	padding: 1em;
+	text-decoration: none;
+	color: var(--menu-light);
+	margin: 0 1px 2px;
+  }
+  
+  .navbar a:hover,
+  .navbar a:focus,
+  .navbar .current {
+	background-color: var(--menu-mid);
+	color: var(--menu-dark);
+  }
+  
+  .navbar ul {
+	margin: 0;
+	padding: 0;
+	list-style-type: none;
+  }
+  
+  .menu {
+	display: flex;
+	flex-wrap: wrap;
+  }
+  
+  .menu > li {
+	flex-basis: 20%;
+	text-align: center;
+  }
+  
+  .menu > li.has-sub {
+	position: relative;
+  }
+  
+  .menu > li > a small {
+	margin-left: 4px;
+  }
+  
+  .menu > li.has-sub:hover > .submenu {
+	   display: block;
+  }
+  
+  .submenu {
+	position: absolute;
+	left: 0;
+	right: 0;
+	background-color: var(--accent-color);
+	color: var(--menu-light);
+	display: none;
+  }
+  
+  .submenu > li a {
+	display: block;
+	padding: 1em;
+	text-decoration: none;
+	color: var(--menu-light);
+	margin: 0 2px 2px;
+  }
+  
+  .menu > li:first-child a { margin-left: 0; }
+  .menu > li:last-child a { margin-right: 0; }
+  
+  @media (max-width: 600px) {
+	main {
+	  flex-direction: column;
+	}
+  
+	aside,
+	section {
+	  flex: 1 1 auto;
+	}
+  
+	section img {
+	  float: none;
+	  display: block;
+	  margin: 0 auto 1rem;
+	  max-width: 70%;
+	}
+  }  
